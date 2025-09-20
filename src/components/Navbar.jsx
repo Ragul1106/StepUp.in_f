@@ -1,4 +1,4 @@
-// src/components/Navbar.jsx
+
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import cartImg from "../assets/images/cart.png";
@@ -8,7 +8,7 @@ export default function Navbar({ cartCount: cartCountProp = null }) {
   const [logoUrl, setLogoUrl] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
-  const [user, setUser] = useState(null); // { id, username, email } or null
+  const [user, setUser] = useState(null); 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -235,9 +235,7 @@ export default function Navbar({ cartCount: cartCountProp = null }) {
                       </svg>
                     </button>
                     {dropdownOpen && (
-                      <div className="absolute right-0 mt-2 w-40 bg-white rounded shadow-md z-30 text-sm">
-                        <Link to="/account" className="block px-4 py-2 hover:bg-gray-100 text-gray-800">Account</Link>
-                        <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-gray-100 text-gray-800">Logout</button>
+                      <div className="absolute right-0 mt-2 w-40 bg-white rounded shadow-md z-30 text-sm">                        <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-gray-100 text-gray-800">Logout</button>
                       </div>
                     )}
                   </div>

@@ -77,7 +77,7 @@ const Footer = () => {
             className="w-full px-3 py-2 text-black rounded-sm mb-4"
           />
           <button className="bg-white text-black px-5 py-2 font-bold rounded-sm hover:bg-gray-300">
-            Subscribewha
+            Subscribe
           </button>
         </div>
       </div>
