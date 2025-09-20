@@ -85,7 +85,7 @@ export default function AuthPage() {
   async function ensureCsrf() {
     try {
       await axios.get(`${API_ROOT}/auth/csrf/`);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function resetMessages() {
@@ -158,16 +158,14 @@ export default function AuthPage() {
       await ensureCsrf();
       const csrfToken = readCsrfTokenFromCookie();
       const headers = csrfToken
-        ? {
-            "X-CSRFToken": csrfToken,
-            "Content-Type": "application/json",
-          }
+        ? { "X-CSRFToken": csrfToken, "Content-Type": "application/json" }
         : { "Content-Type": "application/json" };
 
       const payload = {
         username: loginForm.username.trim(),
         password: loginForm.password,
       };
+
       const res = await axios.post(`${API_ROOT}/auth/login/`, payload, {
         headers,
         withCredentials: true,
@@ -178,14 +176,12 @@ export default function AuthPage() {
       const email = res?.data?.email ?? null;
 
       window.dispatchEvent(
-        new CustomEvent("authUpdated", {
-          detail: { id: userId, username, email },
-        })
+        new CustomEvent("authUpdated", { detail: { id: userId, username, email } })
       );
       navigate(next || "/");
     } catch (err) {
-      console.error("Login error:", err);
       const server = err?.response?.data ?? err?.message ?? "Login failed.";
+
       if (typeof server === "object" && server !== null) {
         const msgs = [];
         for (const key of Object.keys(server)) {
@@ -193,6 +189,31 @@ export default function AuthPage() {
           msgs.push(`${key}: ${Array.isArray(val) ? val.join(", ") : val}`);
         }
         setError(msgs.join(" / "));
+
+        // If account inactive, show resend verification button
+        if (msgs.join("").toLowerCase().includes("account not active")) {
+          setModalMessage(
+            <>
+              Your account is not verified.{" "}
+              <button
+                className="text-blue-600 underline"
+                onClick={async () => {
+                  try {
+                    await axios.post(`${API_ROOT}/auth/resend-verification/`, {
+                      email: loginForm.username.trim(),
+                    });
+                    alert("Verification email resent. Check your inbox!");
+                  } catch (e) {
+                    alert("Failed to resend verification email.");
+                  }
+                }}
+              >
+                Resend verification email
+              </button>
+            </>
+          );
+          setModalOpen(true);
+        }
       } else {
         setError(String(server));
       }
@@ -212,11 +233,10 @@ export default function AuthPage() {
               setTab("login");
               resetMessages();
             }}
-            className={`flex-1 py-3 font-semibold ${
-              tab === "login"
+            className={`flex-1 py-3 font-semibold ${tab === "login"
                 ? "bg-[#2f4f4f] text-white"
                 : "bg-gray-200 text-gray-700"
-            }`}
+              }`}
           >
             Log in
           </button>
@@ -225,11 +245,10 @@ export default function AuthPage() {
               setTab("register");
               resetMessages();
             }}
-            className={`flex-1 py-3 font-semibold ${
-              tab === "register"
+            className={`flex-1 py-3 font-semibold ${tab === "register"
                 ? "bg-[#2f4f4f] text-white"
                 : "bg-gray-200 text-gray-700"
-            }`}
+              }`}
           >
             Register
           </button>
@@ -281,14 +300,14 @@ export default function AuthPage() {
               </div>
             </div>
 
-           <div className="flex justify-end mt-2">
-  <a
-    href="#"
-    className="text-sm text-red-500 hover:underline"
-  >
-    Forgot Password?
-  </a>
-</div>
+            <div className="flex justify-end mt-2">
+              <a
+                href="#"
+                className="text-sm text-red-500 hover:underline"
+              >
+                Forgot Password?
+              </a>
+            </div>
 
 
             <button
@@ -300,13 +319,13 @@ export default function AuthPage() {
             </button>
 
             <div className="text-center text-sm text-gray-500">Or</div>
-      <button
-  type="button"
-  className="w-full border px-4 py-3 rounded-lg hover:bg-gray-100 flex items-center justify-center gap-3"
->
-  <span>Continue with Google</span>
-   <img src={googleLogo} alt="Google" className="w-5 h-5" />
-</button>
+            <button
+              type="button"
+              className="w-full border px-4 py-3 rounded-lg hover:bg-gray-100 flex items-center justify-center gap-3"
+            >
+              <span>Continue with Google</span>
+              <img src={googleLogo} alt="Google" className="w-5 h-5" />
+            </button>
 
 
             <p className="text-sm text-center">

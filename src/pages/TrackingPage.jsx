@@ -4,13 +4,13 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const API_ROOT = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
-axios.defaults.withCredentials = true; // ensure cookies sent for session-auth attempts
+axios.defaults.withCredentials = true; 
 
 import placedIcon from "../assets/images/cart.png";
 import dispatchedIcon from "../assets/images/warehouse.png";
 import transitIcon from "../assets/images/truck.png";
 import deliveredIcon from "../assets/images/like.png";
-import placeholder from "../assets/images/like.png"; // local placeholder asset
+import placeholder from "../assets/images/like.png"; 
 
 const STATUS_STEPS = [
   { key: "placed", label: "Order Placed", icon: placedIcon },
